@@ -1,0 +1,16 @@
+[package]
+name = "dm_bonus_task_1"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+num-rational = "0.4.2"
+num-traits = "0.2.19"
+
+[[bin]]
+name = "task_a"
+path = "task_a.rs"
+
+[[bin]]
+name = "task_b"
+path = "task_b.rs"
