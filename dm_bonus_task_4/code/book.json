@@ -1,0 +1,26 @@
+{
+  "revisions": {
+    "smelter": ["1.0"],
+    "belt": ["1.0", "2.0"],
+    "inserter": ["1.0", "2.0"],
+    "power": ["1.0", "2.0"],
+    "station": ["1.0"]
+  },
+  "rules": [
+    {"id": "R1", "if": ["smelter", "1.0"], "requires": [
+      {"name": "belt", "min": "1.0"}, {"name": "inserter", "min": "1.0"}
+    ]},
+    {"id": "R2", "if": ["belt", "1.0"], "requires": [
+      {"name": "inserter", "eq": "1.0"}, {"name": "power", "eq": "2.0"}
+    ]},
+    {"id": "R3", "if": ["belt", "2.0"], "requires": [
+      {"name": "inserter", "eq": "2.0"}, {"name": "power", "eq": "1.0"}
+    ]},
+    {"id": "R4", "if": ["inserter", "2.0"], "forbids": [
+      {"name": "power", "eq": "2.0"}
+    ]},
+    {"id": "R5", "if": ["station", "1.0"], "requires": [
+      {"name": "belt", "eq": "2.0"}, {"name": "power", "eq": "2.0"}
+    ]}
+  ]
+}
